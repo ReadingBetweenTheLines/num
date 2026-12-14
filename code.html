@@ -1,0 +1,1537 @@
+<!doctype html>
+<html lang=id>
+    <meta charset=utf-8>
+    <meta name=viewport content="width=device-width,initial-scale=1">
+    <title>Berpikir Komputasional • VII</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: auto;
+            max-width: 1020px;
+            padding: 0 5%;
+            background: #f4f6fc;
+            color: #182748;
+            font: 16px/1.6 system-ui;
+            overflow-wrap: anywhere
+        }
+
+        header,nav,footer,.row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        header,footer {
+            padding: 20px 0;
+            justify-content: space-between
+        }
+
+        button,input {
+            font: inherit;
+            border-radius: 13px;
+            border: 1px solid #ccd5ea;
+            background: white;
+            padding: 10px 15px;
+            color: inherit;
+            max-width: 100%
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: 650
+        }
+
+        button:hover {
+            border-color: #5144db;
+            box-shadow: 0 3px 9px #17207115
+        }
+
+        button:active {
+            transform: translateY(1px)
+        }
+
+        .go {
+            background: #473aca;
+            color: white;
+            border-color: transparent
+        }
+
+        .hero,article,section {
+            border-radius: 24px;
+            background: white;
+            padding: clamp(18px,4vw,36px);
+            margin: 16px 0;
+            box-shadow: 0 6px 24px #15236908
+        }
+
+        .hero {
+            background: linear-gradient(120deg,#202666,#5143cd);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .hero button {
+            background: #b5f5dc;
+            color: #152854;
+            border: none
+        }
+
+        .hero svg {
+            width: 36%;
+            flex: none
+        }
+
+        h1,h2,h3 {
+            line-height: 1.2;
+            margin: 12px 0
+        }
+
+        h1 {
+            font-size: clamp(29px,5vw,46px);
+            letter-spacing: -1px
+        }
+
+        small,footer {
+            font-size: 14px
+        }
+
+        small {
+            font-weight: 700;
+            letter-spacing: .6px
+        }
+
+        progress {
+            width: 100%;
+            accent-color: #5544dc;
+            height: 13px
+        }
+
+        .tile {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            text-align: left;
+            margin: 9px 0;
+            padding: 16px;
+            border: 0;
+            gap: 14px;
+            border-radius: 18px
+        }
+
+        .tile span {
+            flex: 1
+        }
+
+        .tile small {
+            display: block;
+            color: #485877;
+            font-weight: 450;
+            letter-spacing: 0
+        }
+
+        .icon {
+            font-size: 22px;
+            border-radius: 15px;
+            min-width: 48px;
+            text-align: center;
+            padding: 7px
+        }
+
+        .tip,.lab,#reply {
+            padding: 16px;
+            border-radius: 16px;
+            background: #e8f8f1;
+            margin: 16px 0
+        }
+
+        .lab {
+            background: #eef0ff
+        }
+
+        .lab button {
+            margin: 4px 2px
+        }
+
+        .block {
+            background: #5142b8;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            width: fit-content;
+            margin: 2px
+        }
+
+        .track {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            text-align: center;
+            font-size: 24px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 8px
+        }
+
+        .option {
+            display: block;
+            text-align: left;
+            width: 100%;
+            margin: 9px 0
+        }
+
+        .bad {
+            background: #ffe9dd!important
+        }
+
+        .bar {
+            height: 18px;
+            background: #5851ca;
+            border-radius: 6px
+        }
+
+        #reply:empty,#paper {
+            display: none
+        }
+
+        label {
+            display: block;
+            margin: 10px 0
+        }
+
+        nav {
+            justify-content: space-between
+        }
+
+        footer {
+            color: #475577
+        }
+
+        dialog {
+            border: none;
+            border-radius: 20px;
+            max-width: 94%
+        }
+
+        dialog::backdrop {
+            background: #18274888
+        }
+
+        @media(max-width: 620px) {
+            .hero svg {
+                width:130px;
+                position: absolute;
+                right: 8px;
+                bottom: 5px
+            }
+
+            .hero {
+                position: relative;
+                padding-bottom: 28px
+            }
+
+            .hero p {
+                max-width: 95%
+            }
+
+            .hero button {
+                position: relative;
+                z-index: 1
+            }
+
+            .tile {
+                gap: 9px;
+                padding: 12px
+            }
+
+            header {
+                padding: 12px 0
+            }
+
+            button {
+                padding: 10px
+            }
+
+            h1 {
+                font-size: clamp(22px,6.9vw,32px)
+            }
+        }
+
+        @media(max-width: 380px) {
+            .hero svg {
+                width:90px
+            }
+        }
+
+        @page {
+            size: A4;
+            margin: 17mm
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+                color: black;
+                font: 12pt/1.5 sans-serif
+            }
+
+            body>* {
+                display: none!important
+            }
+
+            #paper {
+                display: block!important
+            }
+
+            article {
+                break-before: page;
+                margin: 0;
+                padding: 0;
+                box-shadow: none
+            }
+
+            article:first-child {
+                break-before: auto
+            }
+
+            .tip {
+                border: 1px solid
+            }
+
+            .block {
+                color: black;
+                border: 1px solid
+            }
+        }
+    </style>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 14px 0
+        }
+
+        td,th {
+            border: 1px solid #68819f;
+            padding: 6px;
+            text-align: left
+        }
+
+        .chart {
+            display: grid;
+            grid-template-columns: 65px 1fr 24px;
+            align-items: center;
+            gap: 8px;
+            padding: 15px
+        }
+
+        .chart br {
+            display: none
+        }
+
+        .chart i {
+            height: 15px;
+            background: #28b09c;
+            border-radius: 3px;
+            print-color-adjust: exact
+        }
+
+        @media print {
+            .deep {
+                break-before: page
+            }
+
+            .unit,table {
+                break-inside: avoid
+            }
+
+            details>summary {
+                display: none
+            }
+
+            details {
+                display: block
+            }
+
+            .deep {
+                font-size: 11pt;
+                line-height: 1.35
+            }
+
+            .deep h3 {
+                margin: 9px 0
+            }
+
+            .deep td,.deep th {
+                padding: 3px
+            }
+
+            .deep .chart {
+                padding: 6px
+            }
+        }
+
+        @media screen {
+            #net {
+                user-select: none;
+                -webkit-user-select: none
+            }
+
+            #net .point {
+                cursor: grab
+            }
+
+            #net .held {
+                cursor: grabbing
+            }
+
+            #net .surface {
+                transition: transform .18s
+            }
+
+            #net .point:hover .dot,#net .point:focus .dot {
+                transform: none
+            }
+
+            #net .point:hover .surface,#net .held .surface {
+                transform: scale(1.12)
+            }
+
+            .orbiter {
+                offset-path: ellipse(56px 13px at 0px 0px);
+                animation: orbit 5s linear infinite
+            }
+
+            @keyframes orbit {
+                to {
+                    offset-distance: 100%
+                }
+            }
+
+            body {
+                background: #0d121e;
+                color: #edf3ff;
+                font: 16px/1.65 system-ui
+            }
+
+            button,input,select,dialog {
+                background: #212c40;
+                color: #edf3ff;
+                border: 1px solid #35425a;
+                border-radius: 9px;
+                font: inherit;
+                padding: 10px 14px
+            }
+
+            button:hover,button:focus-visible,.active {
+                background: #33465f;
+                border-color: #597396
+            }
+
+            article,section,.tile {
+                background: #171f30;
+                border: 1px solid #2a3549
+            }
+
+            .tile small,footer,small {
+                color: #a6b8ce
+            }
+
+            .icon {
+                color: #101827
+            }
+
+            .lab,.tip,#reply,.unit {
+                background: #202d42;
+                border: 1px solid #33435e;
+                padding: 18px;
+                border-radius: 12px;
+                margin: 15px 0
+            }
+
+            .bad {
+                background: #50283a!important
+            }
+
+            .chosen {
+                border-color: #63decb
+            }
+
+            .go,.block {
+                background: #2766c7;
+                color: white
+            }
+
+            .go:hover {
+                background: #387ae0
+            }
+
+            progress {
+                accent-color: #4cd7c1
+            }
+
+            summary {
+                cursor: pointer;
+                color: #73dbff
+            }
+
+            .bar {
+                background: #63decb
+            }
+
+            #guide {
+                max-height: 85svh;
+                width: 620px
+            }
+
+            #guide>button:first-child {
+                float: right
+            }
+
+            .map {
+                max-width: none;
+                padding: 0;
+                font-size: 14px
+            }
+
+            .map header,.map #status {
+                display: none
+            }
+
+            .topline,.toolbar,.top,.tools,.switch,.desk,.side,.scores,.topline strong {
+                display: flex;
+                align-items: center;
+                gap: 10px
+            }
+
+            .topline,.toolbar,aside,.map footer {
+                background: #141c2c;
+                padding: 14px 24px;
+                border-bottom: 1px solid #293447
+            }
+
+            .topline strong {
+                font-size: 20px;
+                letter-spacing: -.7px
+            }
+
+            .title {
+                border-left: 1px solid #344159;
+                padding-left: 22px;
+                margin-left: 14px;
+                line-height: 1.35
+            }
+
+            .topline small,aside small {
+                font-size: 11px;
+                letter-spacing: 1.2px
+            }
+
+            .top {
+                margin-left: auto;
+                gap: 3px
+            }
+
+            .top button,.side {
+                background: none;
+                border-color: transparent
+            }
+
+            .top button:hover,.side:hover {
+                background: #24324a
+            }
+
+            .map button,.toolbar select,.toolbar input {
+                font-size: 14px;
+                padding: 8px 13px
+            }
+
+            .toolbar {
+                background: #192335
+            }
+
+            .toolbar input {
+                width: 34%;
+                max-width: 450px;
+                background: #101828
+            }
+
+            .toolbar input::placeholder {
+                color: #a6b8ce
+            }
+
+            .switch {
+                gap: 2px;
+                background: #0d1524;
+                border-radius: 10px;
+                padding: 3px
+            }
+
+            .switch button {
+                padding: 5px 14px;
+                border: none
+            }
+
+            .switch button:not(.active) {
+                background: none;
+                color: #a9b7ce
+            }
+
+            #total {
+                margin-left: auto;
+                color: #a6b8ce
+            }
+
+            .desk {
+                align-items: stretch;
+                gap: 0
+            }
+
+            .space {
+                flex: 1;
+                min-width: 0;
+                position: relative;
+                background: radial-gradient(ellipse at 47% 53%,#18283b66,transparent 65%),radial-gradient(#24324880 .8px,transparent 1px) 0 0/20px 20px
+            }
+
+            #plot {
+                height: max(645px,calc(100svh - 145px));
+                overflow: auto
+            }
+
+            #net {
+                display: block;
+                width: 100%;
+                height: 100%;
+                touch-action: none;
+                cursor: grab;
+                text-anchor: middle
+            }
+
+            #net:active {
+                cursor: grabbing
+            }
+
+            .point {
+                cursor: pointer
+            }
+
+            .label {
+                fill: #e7efff;
+                stroke: #101726;
+                stroke-width: 4;
+                paint-order: stroke;
+                letter-spacing: .15px
+            }
+
+            .point:hover .dot,.point:focus .dot {
+                stroke: white;
+                filter: brightness(1.3);
+                transform: scale(1.17)
+            }
+
+            .dot {
+                transition: transform .2s
+            }
+
+            .pulse {
+                stroke-dasharray: 6 6;
+                animation: flow 12s linear infinite
+            }
+
+            @keyframes flow {
+                to {
+                    stroke-dashoffset: -240
+                }
+            }
+
+            .still * {
+                animation: none!important;
+                transition: none!important
+            }
+
+            #zoom {
+                position: absolute;
+                right: 16px;
+                top: 14px
+            }
+
+            #zoom button {
+                margin-left: 4px
+            }
+
+            #help {
+                position: absolute;
+                bottom: 14px;
+                left: 18px;
+                color: #9badc7;
+                font-size: 13px;
+                pointer-events: none
+            }
+
+            aside {
+                width: 266px;
+                border-left: 1px solid #293447;
+                padding: 24px 20px
+            }
+
+            aside h2 {
+                font-size: 32px
+            }
+
+            aside span {
+                font-size: 13px;
+                color: #a9b8cd;
+                font-weight: 400
+            }
+
+            aside .go {
+                width: 100%;
+                margin: 12px 0
+            }
+
+            .side,.scores {
+                width: 100%;
+                text-align: left
+            }
+
+            .side span,.scores b {
+                margin-left: auto
+            }
+
+            .side i {
+                width: 10px;
+                height: 10px;
+                border-radius: 100%
+            }
+
+            aside h3 {
+                border-top: 1px solid #303b51;
+                padding-top: 20px;
+                font-size: 15px
+            }
+
+            .profile button {
+                width: 100%;
+                margin: 12px 0
+            }
+
+            .scores {
+                padding: 6px 0;
+                color: #bbcbe1
+            }
+
+            .rows {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+                gap: 18px;
+                align-content: start;
+                padding: 20px
+            }
+
+            .group {
+                border: 1px solid #2b394e;
+                border-top: 3px solid var(--c);
+                border-radius: 12px;
+                background: #161e2e;
+                padding: 10px
+            }
+
+            .group button {
+                display: flex;
+                width: 100%;
+                justify-content: space-between;
+                text-align: left;
+                border: none;
+                background: transparent
+            }
+
+            .group button:hover {
+                background: #29374f
+            }
+
+            .group button:first-child {
+                font-weight: bold;
+                color: var(--c)
+            }
+
+            .empty {
+                padding: 25px
+            }
+
+            @media(max-width: 1060px) {
+                .topline,.toolbar {
+                    flex-wrap:wrap;
+                    padding: 10px 14px
+                }
+
+                .tools {
+                    margin-left: auto
+                }
+
+                .top {
+                    order: 3;
+                    width: 100%;
+                    justify-content: start
+                }
+
+                .desk {
+                    display: block
+                }
+
+                aside {
+                    width: auto
+                }
+
+                #plot {
+                    height: 75vw;
+                    min-height: 530px
+                }
+
+                .intro {
+                    max-width: 440px
+                }
+
+                .topline strong {
+                    font-size: 17px
+                }
+            }
+
+            @media(max-width: 700px) {
+                .toolbar input {
+                    width:100%;
+                    max-width: none
+                }
+
+                .map button,.toolbar select {
+                    font-size: 13px;
+                    padding: 8px
+                }
+
+                .title {
+                    margin-left: 0;
+                    padding-left: 9px;
+                    font-size: 12px
+                }
+
+                .top {
+                    width: auto;
+                    order: 2;
+                    margin: 0
+                }
+
+                .tools {
+                    order: 3;
+                    gap: 4px
+                }
+
+                .topline {
+                    justify-content: space-between
+                }
+
+                .topline .top {
+                    gap: 0
+                }
+
+                .topline button {
+                    padding: 6px;
+                    font-size: 12px
+                }
+
+                .topline,.toolbar {
+                    gap: 6px
+                }
+
+                .switch button {
+                    padding: 5px 8px
+                }
+
+                #total {
+                    display: none
+                }
+
+                #plot {
+                    height: calc(98vw + 100px);
+                    min-height: 0;
+                    padding-top: 20px
+                }
+
+                #plot.rows {
+                    height: auto;
+                    padding: 14px
+                }
+
+                #zoom {
+                    top: 5px;
+                    right: 8px
+                }
+
+                #help {
+                    bottom: 6px;
+                    font-size: 12px
+                }
+
+                .topline strong {
+                    gap: 3px
+                }
+
+                .map footer {
+                    padding: 14px
+                }
+
+                #net {
+                    touch-action: none
+                }
+
+                .unit {
+                    padding: 12px
+                }
+
+                td,th {
+                    font-size: 13px;
+                    padding: 4px
+                }
+            }
+        }
+    </style>
+    <dialog id=guide></dialog>
+    <header>
+        <button onclick="home()">⌂ Menu utama</button>
+        <b>Koding dan Kecerdasan Artifisial · VII</b>
+        <button onclick="print()">Cetak materi</button>
+    </header>
+    <div id=status></div>
+    <main></main>
+    <footer>
+        <span id=credit></span>
+        <button onclick="edit.showModal()">Ubah identitas</button>
+    </footer>
+    <dialog id=edit>
+        <form id=identity>
+            <h2>Identitas modul</h2>
+            <label>
+                Nama guru<br>
+                <input id=teacher required maxlength=80>
+            </label>
+            <label>
+                Sekolah<br>
+                <input id=school required maxlength=80>
+            </label>
+            <button type=button onclick="edit.close()">Batal</button>
+            <button class=go>Simpan</button>
+        </form>
+    </dialog>
+    <div id=paper></div>
+    <script>
+        const $ = id => document.getElementById(id)
+          , main = document.querySelector('main')
+          , letters = 'ABCDE';
+        let state = {
+            done: [],
+            name: "Bayo Hafidzi Ma'ruf Batubara",
+            school: "SMP PAB 5 Patumbak"
+        };
+        try {
+            Object.assign(state, JSON.parse(localStorage.kkaVII1 || '{}'))
+        } catch {}
+        function save() {
+            try {
+                localStorage.kkaVII1 = JSON.stringify(state)
+            } catch {}
+            $('credit').textContent = 'Dibuat oleh ' + state.name + ' – ' + state.school;
+            $('teacher').value = state.name;
+            $('school').value = state.school
+        }
+        $('identity').onsubmit = e => {
+            e.preventDefault();
+            if (!$('teacher').value.trim() || !$('school').value.trim())
+                return alert('Lengkapi kedua kolom.');
+            state.name = $('teacher').value.trim();
+            state.school = $('school').value.trim();
+            save();
+            $('edit').close()
+        }
+        ;
+        save();
+        const lessons = [['Konsep Berpikir Komputasional', 'Membedakan empat pilar dan menerapkannya pada jadwal piket.', '5–6', '🧩', '#e7e5ff', `Bagaimana membagi tugas piket agar adil? Berpikir komputasional berarti menyusun solusi logis yang bisa diikuti manusia atau komputer. Kamu bisa melakukannya dengan kertas dan pensil.
+<h3>Empat pilar dalam satu kegiatan</h3>
+<ol><li><b>Dekomposisi</b> berarti memecah masalah. Pisahkan pekerjaan menjadi menyapu, mengelap meja, dan merapikan buku.</li><li><b>Pengenalan pola</b> berarti menemukan kesamaan. Ketiga pekerjaan berulang setiap hari.</li><li><b>Abstraksi</b> berarti memilih informasi penting. Catat nama, hari, dan tugas. Warna tas tidak memengaruhi jadwal.</li><li><b>Algoritma</b> adalah langkah terurut yang jelas. Tuliskan tiga nama. Setiap hari pindahkan nama terakhir ke depan, lalu pasangkan dengan tugas dalam urutan tetap.</li></ol>
+<h3>Contoh rotasi</h3>Senin • Ani, Beni, Cici<br>Selasa • Cici, Ani, Beni<br>Rabu • Beni, Cici, Ani<p>Baca dari kiri untuk tugas menyapu, mengelap, lalu merapikan. Selama tiga hari, tiap anak mencoba setiap tugas sekali.</p>`, 'Pecah persoalannya, temukan pola, pilih informasi penting, dan tulis langkah yang dapat diulang.'], ['Pengelolaan Data', 'Mengolah catatan menjadi tabel, diagram batang, dan kesimpulan.', '6–21', '📊', '#d6f5ef', `Data adalah catatan fakta. Setelah diolah, data dapat menjadi informasi untuk mengambil keputusan. Misalnya, pengurus kelas ingin memilih kegiatan Jumat berdasarkan hobi siswa.
+<h3>Dari survei ke keputusan</h3><ol><li><b>Kumpulkan</b> satu jawaban dari setiap siswa.</li><li><b>Simpan</b> jawaban dalam tabel nama dan hobi. Periksa jawaban kosong atau ganda.</li><li><b>Olah</b> dengan mengelompokkan hobi yang sama dan menghitung frekuensi, yaitu banyaknya kemunculan.</li><li><b>Analisis</b> dengan membandingkan jumlah tiap kelompok.</li><li><b>Sajikan</b> hasil dalam tabel atau diagram batang yang diberi judul, kategori, dan skala seragam mulai dari nol.</li></ol>
+<h3>Contoh • Transportasi 10 siswa</h3>Jalan kaki 5, sepeda 3, angkot 2. Jumlahnya 5 + 3 + 2 = 10. Pejalan kaki paling banyak, selisihnya dengan pengguna sepeda 5 − 3 = 2 siswa. Kesimpulan ini berlaku untuk sepuluh responden tersebut.
+<p>Untuk absensi, pisahkan hadir, sakit, izin, dan alpa. Jumlah keempat kategori dalam satu hari harus sama dengan jumlah siswa terdaftar jika semua sudah tercatat.</p>`, 'Periksa jumlah dan satuan. Batang terpanjang menunjukkan frekuensi terbesar jika semua memakai skala yang sama.'], ['Pemecahan Masalah Sederhana', 'Menentukan urutan tindakan dan rute yang memenuhi syarat.', '22–29', '🧭', '#ffebc9', `Sebuah rute pendek bisa saja melanggar aturan. Sebelum memilih solusi, kenali tujuan dan batasannya.
+<h3>Empat langkah George Polya</h3><ol><li><b>Pahami</b> apa yang diketahui dan apa yang dicari.</li><li><b>Rencanakan</b> strategi, misalnya menggambar denah.</li><li><b>Laksanakan</b> rencana satu langkah demi satu langkah.</li><li><b>Periksa kembali</b> apakah semua syarat terpenuhi.</li></ol>
+<h3>Posisi dan urutan</h3>Sepeda Rani terhalang sepeda Bima. Di depan Bima ada sepeda Dita. Jika hanya ada satu pintu keluar dan tidak ada ruang menyamping, keluarkan Dita dahulu, kemudian Bima, baru Rani.
+<h3>Rute perjalanan</h3>Kurir berangkat dari P, mengunjungi Q dan R masing-masing sekali, lalu kembali ke P. Jalan dua arah tersedia antara P–Q, Q–R, dan R–P. Rute P → Q → R → P sah. Rute P → Q → P melewatkan R dan memakai kembali jalan yang sama.`, 'Coret lokasi yang sudah dikunjungi. Periksa setiap sambungan jalan dan tujuan akhir sebelum membandingkan jarak.'], ['Pengembangan dan Pengujian Instruksi', 'Menulis, menguji, dan memperbaiki instruksi yang keliru.', '30–33', '🔎', '#ffdfeb', `Instruksi yang baik menyebutkan kondisi awal, tindakan, dan hasil yang diharapkan. Bandingkan “maju sedikit” dengan “dari kotak 1, maju dua kotak ke kanan”. Instruksi kedua dapat diuji karena targetnya jelas, yaitu kotak 3.
+<h3>Contoh • Pemilahan sampah sekolah</h3><ol><li>Kenali kategori yang dipakai sekolah. Dalam contoh ini ada organik, anorganik, kertas, dan bahan berbahaya dan beracun (B3).</li><li>Jika menemukan baterai bekas, beri tahu guru untuk penanganan khusus. Jangan mencampurnya dengan sampah biasa.</li><li>Untuk sampah biasa, cocokkan dengan label. Kertas bersih masuk wadah kertas, daun masuk organik, botol plastik kosong masuk anorganik. Jika ragu, tanyakan kepada guru.</li></ol>
+<h3>Debugging • Menelusuri kesalahan</h3>Uji setiap kategori dan bandingkan hasil dengan target. Jika kertas selalu masuk wadah umum karena aturan “semua selain daun masuk anorganik”, cari bagian yang terlalu luas. Periksa kategori khusus terlebih dahulu, perbaiki aturan, lalu uji ulang semua contoh. Jika label sulit dibaca, bandingkan alternatif tulisan besar dan gambar contoh.`, 'Uji dengan beberapa masukan. Temukan langkah penyebab kesalahan, perbaiki, lalu uji lagi.'], ['Pemrograman Visual Berbasis Blok', 'Menyusun blok peristiwa, kondisi, dan skor dalam simulasi Scratch.', '33–41', '🧱', '#dcedff', `Dalam pemrograman visual, kamu menyambungkan blok perintah. Contoh alatnya adalah Scratch, Blockly, Code.org, Octo Studio, dan App Inventor.
+<h3>Mengenal ruang kerja Scratch</h3><ul><li><b>Sprite</b> adalah objek yang dapat diprogram, misalnya gambar daun.</li><li><b>Stage</b> adalah panggung tempat hasil terlihat. <b>Backdrop</b> adalah gambar latarnya.</li><li><b>Palet blok</b> berisi pilihan perintah. Seret blok ke <b>area kode</b> untuk menyusun skrip bagi sprite yang dipilih.</li><li>Tab <b>Kostum</b> mengubah tampilan sprite. Tab <b>Suara</b> mengatur bunyi.</li></ul>
+<h3>Proyek mini • Gim pilah sampah</h3>Siapkan panggung, sprite daun dan wadah berlabel. Buat variabel skor, yaitu tempat menyimpan angka yang dapat berubah. Susun dua skrip berikut.
+<div class=block>⚑ Bendera hijau diklik → atur skor ke 0</div><div class=block>Saat daun dilepas → periksa wadah</div><div class=block>Jika organik → tambah skor 1 dan sembunyikan daun</div><div class=block>Jika salah → beri pesan dan kembalikan daun</div>
+<p>Uji wadah salah dahulu, lalu wadah benar. Skor seharusnya tetap 0 lalu menjadi 1. Menyembunyikan daun mencegah poin ganda.</p>`, 'Peristiwa memulai skrip. Kondisi memilih tindakan. Variabel menyimpan hasil selama program berjalan.']];
+        function show(html) {
+            document.body.classList.remove('map');
+            $('status').innerHTML = 'Progres materi • ' + state.done.length + ' dari 5 selesai <progress max=5 value=' + state.done.length + '></progress>';
+            main.innerHTML = html;
+            scrollTo(0, 0)
+        }
+        const units = [[['Dekomposisi', 'Kelas VII akan mengadakan bazar. Mulailah dari tujuan yang bisa diperiksa, yaitu semua stan siap sebelum pukul 08.00. Bagi pekerjaan menjadi menata meja, memasang label harga, dan menyiapkan uang kembalian. Tentukan siapa yang bertanggung jawab dan hasil setiap tugas. Meja harus tersedia sebelum barang ditata, sedangkan uang kembalian dapat disiapkan bersamaan.'], ['Pola', 'Catatan penjualan minuman selama tiga hari menunjukkan 6, 7, 6 gelas sebelum istirahat dan 18, 20, 19 gelas saat istirahat. Pada ketiga hari itu penjualan meningkat saat istirahat. Pola ini membantu kita menambah penjaga pada jam ramai. Kita belum bisa memastikan jumlah pembeli besok.'], ['Abstraksi', 'Informasi penting bergantung pada pertanyaan. Untuk menghitung pendapatan, ambil jumlah barang terjual dan harga satuan. Untuk menentukan ukuran meja, perhatikan ukuran kemasan dan jumlah yang dipajang. Warna kemasan boleh diabaikan pada kedua perhitungan itu.'], ['Algoritma', 'Misalkan ada 4 roti seharga Rp3.000 per buah dan 2 susu seharga Rp5.000 per kotak. Mulai dengan total nol. Untuk tiap jenis barang, kalikan jumlah dengan harga lalu tambahkan hasil ke total. Setelah semua jenis diproses, tampilkan Rp12.000 + Rp10.000 = Rp22.000. Cek dengan menjumlahkan harga keenam barang satu per satu.']], [['Survei', 'Tentukan pertanyaan dan siapa yang akan menjawab. Untuk memilih klub, tanyakan “Jika hanya boleh memilih satu, klub apa yang kamu minati?” kepada setiap siswa. Simpan satu baris per responden. Jika dua pilihan diperbolehkan, jumlah suara bisa lebih besar daripada jumlah siswa.'], ['Frekuensi', 'Delapan siswa memilih Tari, Musik, Tari, Baca, Musik, Tari, Musik, dan Tari. Buat satu tanda untuk setiap jawaban, lalu hitung per kategori. Samakan penulisan “tari” dan “Tari” karena keduanya menyatakan kegiatan yang sama.<table><caption>Minat klub • 8 responden</caption><tr><th>Klub</th><th>Suara</th><th>Bagian</th></tr><tr><td>Tari</td><td>4</td><td>4/8 = 50%</td></tr><tr><td>Musik</td><td>3</td><td>3/8 = 37,5%</td></tr><tr><td>Baca</td><td>1</td><td>1/8 = 12,5%</td></tr></table>'], ['Diagram batang', 'Pada diagram mendatar, letakkan kategori di kiri dan jumlah siswa di sumbu mendatar. Gunakan satu kotak untuk satu suara. Gambar batang sepanjang 4, 3, dan 1 kotak. Tari unggul satu suara atas musik. Tepat setengah responden memilih tari, sehingga keliru bila kita mengatakan lebih dari separuh memilih tari.<div class=chart>Tari <i style="width:100%"></i>4 <br>Musik <i style="width:75%"></i>3 <br>Baca <i style="width:25%"></i>1</div>'], ['Kehadiran', 'Dalam kelas berisi 30 siswa, catatan Senin menunjukkan 25 hadir, 2 sakit, dan 1 izin. Ada 30 − 28 = 2 siswa yang belum dijelaskan. Periksa daftar sebelum menyebut keduanya alpa. Jika seluruh data sudah lengkap dan keempat kategori saling terpisah, barulah selisih itu bisa dihitung sebagai alpa.']], [['Metode Polya', 'Kamu punya 15 menit untuk mengantar buku dan kembali sebelum bel. Pahami batas waktunya. Rencanakan 5 menit pergi, 3 menit menyerahkan buku, dan 5 menit kembali. Jalankan rencana, lalu periksa hasilnya. Total 13 menit menyisakan 2 menit. Jika penyerahan ternyata memakan 6 menit, total menjadi 16 menit dan rencana perlu diperbaiki.'], ['Posisi', 'Bayangkan satu jalur sempit dari pintu menuju mobil K, L, lalu M. Untuk mengeluarkan M, tandai semua penghalang di depannya. K keluar dulu karena paling dekat pintu. Setelah itu L bisa keluar, lalu M. Jika tersedia jalur kedua, periksa kembali mobil mana yang benar-benar menghalangi.'], ['Urutan', 'Dalam pentas, paduan suara harus tampil sesudah tari. Puisi harus tampil sebelum tari. Gabungkan kedua syarat mulai dari kegiatan yang sama, yaitu tari. Hasilnya puisi → tari → paduan suara. Uji kedua aturan satu per satu. Urutan tari → puisi → paduan suara hanya memenuhi satu aturan.'], ['Rute', 'Sekolah S terhubung ke A sejauh 2 km dan B sejauh 4 km. Dari A ke perpustakaan P jaraknya 5 km, sedangkan B ke P 2 km. Lewat A perlu 7 km, lewat B perlu 6 km. Langkah awal terpendek ternyata tidak selalu menghasilkan perjalanan terpendek.<p><b>S → A → P</b>　2 + 5 = 7 km<br><b>S → B → P</b>　4 + 2 = 6 km</p>Jika harus pulang tanpa mengulang jalan, gunakan rute satunya untuk kembali. Total perjalanan 13 km.']], [['Instruksi', 'Tulis petunjuk seolah-olah pembaca belum pernah melihat tugasnya. Tentukan titik awal, arah, ukuran langkah, dan kapan berhenti. Coba bandingkan “taruh buku di sana” dengan “letakkan satu buku di rak berlabel VII, lalu berhenti”. Mintalah teman menjalankan instruksi tanpa bantuan lisan.'], ['Kondisi', 'Aturan jika–maka menghubungkan syarat dengan tindakan. Dalam latihan kartu sampah, jika gambar menunjukkan daun, pilih organik. Jika menunjukkan botol plastik, pilih anorganik. Jika gambar tidak dikenali, minta bantuan. Pilihan terakhir mencegah semua benda asing dianggap botol.'], ['Kasus uji', 'Kasus uji berisi masukan dan keluaran yang diharapkan. Tulis target sebelum menjalankan instruksi, kemudian catat hasil yang sebenarnya.<table><tr><th>Kartu</th><th>Target</th><th>Hasil awal</th></tr><tr><td>Daun</td><td>Organik</td><td>Organik ✓</td></tr><tr><td>Botol</td><td>Anorganik</td><td>Anorganik ✓</td></tr><tr><td>Tak dikenal</td><td>Tanya guru</td><td>Anorganik ✗</td></tr></table>'], ['Debugging', 'Telusuri kartu yang gagal. Aturan lama berbunyi “jika daun, pilih organik, selain itu pilih anorganik”. Cabang terakhir terlalu luas. Tambahkan pemeriksaan khusus botol sebelum aturan minta bantuan. Ulangi ketiga pengujian agar perbaikan untuk kartu asing tidak merusak dua hasil yang sebelumnya benar.']], [['Sprite', 'Pilih objek yang ingin diberi perintah sebelum menyusun blok. Jika yang dipilih adalah wadah, perintah sembunyikan akan menghilangkan wadah. Agar hanya daun yang hilang, pilih sprite daun. Kostum mengubah tampilan objek yang sama tanpa membuat sprite baru.'], ['Panggung', 'Posisi sprite ditentukan oleh pasangan (x, y). Titik (0, 0) berada di tengah panggung Scratch. Nilai x bertambah ke kanan dan y bertambah ke atas. Dari (−30, 10), bergerak 50 satuan ke kanan menghasilkan (20, 10). Perhatikan bahwa hanya x yang berubah.'], ['Peristiwa', 'Klik bendera hijau untuk memulai proyek. Pada skrip awal, tampilkan lagi setiap sprite dan kembalikan ke posisi awal. Ketika benda dilepas, periksa wadah yang disentuh. Dalam contoh buku, hijau untuk organik dan kuning untuk anorganik. Gunakan label agar pemain juga mengenali wadah tanpa bergantung pada warna. Tombol merah menghentikan proyek.'], ['Variabel skor', 'Buat satu variabel skor yang dipakai semua sprite. Atur ke nol saat gim dimulai. Setiap benda benar menambah 1 poin dan menghilang. Jika salah, beri pesan lalu kembalikan benda ke tempat semula.<table><tr><th>Kejadian</th><th>Perubahan</th><th>Skor</th></tr><tr><td>Mulai</td><td>Atur 0</td><td>0</td></tr><tr><td>Daun benar</td><td>+1</td><td>1</td></tr><tr><td>Botol salah</td><td>0</td><td>1</td></tr><tr><td>Botol benar</td><td>+1</td><td>2</td></tr></table>Jika skor selalu kembali ke nol, periksa apakah blok pengaturan awal keliru diletakkan di dalam skrip yang berulang.']]];
+        const tasks = [['Menyusun jadwal', 'Buat jadwal tiga penjaga bazar selama tiga hari. Setiap orang harus mencoba tugas kasir, penata barang, dan pencatat.', 'Gunakan urutan A–B–C, C–A–B, lalu B–C–A. Setiap kolom berisi ketiga nama tepat sekali.'], ['Membaca data', 'Tambahkan dua suara musik ke tabel minat klub. Tentukan pemenang dan persentasenya.', 'Musik mendapat 5 dari 10 suara, yaitu 50%. Tari tetap 4 dan baca tetap 1.'], ['Menguji rute', 'Jika jalan B–P ditutup, apakah perjalanan S ke P lalu kembali tanpa mengulang jalan masih mungkin?', 'Tidak. Hanya jalur S–A–P yang tersisa menuju P. Untuk keluar dari P kamu harus mengulang jalan P–A.'], ['Menemukan kesalahan', 'Buat aturan untuk memilah kartu daun, botol, dan kertas. Apa yang terjadi jika kartu buram?', 'Periksa tiap kategori secara terpisah. Jika tidak ada yang cocok, tanyakan kepada guru. Uji satu kartu untuk tiap kategori dan satu kartu buram.'], ['Merancang gim', 'Buat sketsa gim dengan tiga benda dan skor awal nol. Bagaimana memastikan skor tidak melebihi tiga?', 'Setiap benda hanya boleh menyumbang satu poin. Setelah jawaban benar, nonaktifkan pemeriksaan untuk benda itu dan sembunyikan sprite sampai gim baru dimulai.']];
+        function more(i) {
+            return '<div class=deep><small>PENDALAMAN • ' + letters[i] + '</small><h2>' + tasks[i][0] + '</h2>' + units[i].map( ([title,body], k) => '<div class=unit id=u' + i + '_' + k + '><h3>' + title + '</h3>' + body + '</div>').join('') + '<div class=tip><b>Tantangan mandiri</b><p>' + tasks[i][1] + '</p><details><summary>Bandingkan dengan contoh jawaban</summary>' + tasks[i][2] + '</details></div></div>'
+        }
+        let moving = state.motion ?? !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const colors = ['#54d8c3', '#f3bf56', '#ad97ff', '#ff7996', '#62bdff']
+          , short = ['Empat pilar', 'Kelola data', 'Cari solusi', 'Uji instruksi', 'Blok kode'];
+        let scale = 1
+          , dx = 0
+          , dy = 0
+          , filter = -1
+          , grid = false;
+        function motion() {
+            $('net')?.refresh?.();
+            document.documentElement.classList.toggle('still', !moving);
+            $('motion').textContent = moving ? 'Ⅱ  Jeda' : '▷  Gerak'
+        }
+        function home() {
+            let n = state.done.length
+              , next = lessons.findIndex( (l, i) => !state.done.includes(i));
+            filter = -1;
+            grid = false;
+            show(`<div class=topline><strong><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden=true><path d="M5 10L15 4L25 11L22 23L10 25Z M5 10L22 23M10 25L25 11" stroke="#6ae1d0" fill="none" stroke-width="2"/><g fill="#6ae1d0"><circle cx="5" cy="10" r="4"/><circle cx="15" cy="4" r="3"/><circle cx="25" cy="11" r="4"/><circle cx="22" cy="23" r="3"/><circle cx="10" cy="25" r="4"/></g></svg>Koding VII</strong><div class=title><small>BAB 01　/　KELAS VII</small><br>Berpikir Komputasional</div><nav class=top><button onclick="home()">Beranda</button><button onclick="guide.showModal()">Materi</button><button onclick="practice()">Latihan</button><button onclick="start(5)">Ujian</button></nav><div class=tools><button onclick="print()">Cetak</button><button id=motion onclick="state.motion=moving=!moving;save();motion()"></button></div></div>
+<div class=toolbar><input id=find type=search placeholder="Cari konsep atau subbab…" aria-label="Cari konsep" oninput="draw()"><select aria-label="Pilih subbab" onchange="filter=Number(this.value);draw()"><option value="-1">Semua subbab</option>${short.map( (x, i) => '<option value="' + i + '">' + letters[i] + ' · ' + x + '</option>').join('')}</select><div class=switch><button id=network onclick="grid=false;draw()">Jaringan</button><button id=list onclick="grid=true;draw()">Daftar</button></div><span id=total></span></div>
+<div class=desk><div class=space><div id=plot></div><div id=zoom><button onclick="restoreLayout()">Atur ulang</button><button aria-label="Perkecil" onclick="zoomBy(.8)">−</button><button id=ratio onclick="resetView()" title="Atur ulang">100%</button><button aria-label="Perbesar" onclick="zoomBy(1.25)">+</button></div><div id=help>Tarik bola untuk menggerakkan cabangnya · Ketuk untuk belajar</div></div>
+<aside><div class=intro><small>PROGRES BAB 1</small><h2>${n * 20}% <span>${n} dari 5 selesai</span></h2><progress max=5 value=${n}></progress><button class=go onclick="${next < 0 ? 'start(5)' : 'read(' + next + ')'}">${n === 5 ? 'Mulai ujian' : n ? 'Lanjut belajar' : 'Mulai belajar'}　→</button></div><h3>Urutan belajar</h3>${short.map( (x, i) => `<button class=side onclick="read(${i})"><i style="background:${colors[i]}"></i>${x}<span>${state.done.includes(i) ? '✓' : '0' + (i + 1)}</span></button>`).join('')}<div class=profile><button onclick="guide.showModal()">Kisi-kisi & tujuan ↗</button></div><h3>Hasil terakhir</h3><div class=scores>Latihan <b>${state.practice ?? '—'}</b></div><div class=scores>Ujian <b>${state.exam ?? '—'}</b></div></aside></div>`);
+            document.body.classList.add('map');
+            menu(false);
+            motion();
+            draw()
+        }
+        function jump(i, k) {
+            read(i);
+            if (k >= 0) {
+                let target = $('u' + i + '_' + k);
+                target.classList.add('chosen');
+                target.scrollIntoView({
+                    block: 'center'
+                })
+            }
+        }
+        function resetView() {
+            scale = 1;
+            dx = dy = 0;
+            view()
+        }
+        function zoomBy(v) {
+            scale = Math.min(3, Math.max(.65, scale * v));
+            view()
+        }
+        function view() {
+            let g = $('scene');
+            if (!g)
+                return;
+            dx = Math.min(430 * scale, Math.max(-430 * scale, dx));
+            dy = Math.min(310 * scale, Math.max(-310 * scale, dy));
+            g.setAttribute('transform', 'translate(' + (460 + dx) + ' ' + (330 + dy) + ') scale(' + scale + ') translate(-460 -330)');
+            $('ratio').textContent = Math.round(100 * scale) + '%'
+        }
+        function draw() {
+            let q = $('find').value.trim().toLowerCase()
+              , count = 0
+              , html = ''
+              , lines = ''
+              , nodes = ''
+              , mobile = innerWidth < 700;
+            const pos = mobile ? [[206, 146, 91, 93, 282, 66, 354, 169, 103, 205], [677, 157, 555, 71, 785, 80, 784, 218, 563, 234], [713, 446, 761, 338, 801, 529, 613, 559, 589, 376], [442, 716, 282, 636, 620, 666, 362, 834, 554, 816], [181, 442, 74, 345, 271, 368, 98, 532, 241, 545]] : [[203, 187, 110, 99, 260, 67, 335, 155, 93, 240], [626, 137, 489, 86, 700, 55, 803, 155, 668, 232], [761, 395, 841, 286, 855, 448, 667, 482, 640, 353], [490, 515, 364, 450, 572, 592, 405, 610, 577, 440], [174, 458, 74, 375, 272, 374, 87, 536, 238, 574]];
+            units.forEach( (group, i) => {
+                if (filter !== -1 && filter !== i)
+                    return;
+                let[x,y,...child] = pos[i]
+                  , col = colors[i]
+                  , all = (lessons[i][0] + ' ' + short[i]).toLowerCase().includes(q)
+                  , rows = '';
+                group.forEach( ([label,body], k) => {
+                    if (!all && !label.toLowerCase().includes(q))
+                        return;
+                    count++;
+                    let a = child[k * 2]
+                      , b = child[k * 2 + 1];
+                    nodes += node(a, b, 9, col, label, i, k);
+                    rows += `<button onclick="jump(${i},${k})">${label} <span>↗</span></button>`
+                }
+                );
+                if (!rows)
+                    return;
+                nodes += node(x, y, 21, col, short[i], i, -1);
+                html += `<div class=group style="--c:${col}"><button onclick="read(${i})">${letters[i]}. ${lessons[i][0]}</button>${rows}</div>`
+            }
+            );
+            function node(x, y, r, c, label, i, k) {
+                return sphere(x, y, r, i, k, label, mobile)
+            }
+            $('total').textContent = count + ' konsep';
+            $('zoom').hidden = $('help').hidden = grid || !count;
+            $('network').classList.toggle('active', !grid);
+            $('list').classList.toggle('active', grid);
+            let p = $('plot');
+            p.className = grid ? 'rows' : '';
+            p.innerHTML = !count ? '<p class=empty>Tidak ada hasil. Coba kata lain atau pilih semua subbab.</p>' : grid ? html : `<svg id=net viewBox="0 0 920 ${mobile ? 900 : 660}">${gradients()}<g id=scene>${nodes}${sphere(458, 306, 40, 5, -1, 'Bab 1', mobile)}</g></svg>`;
+            if (grid || !count)
+                return;
+            wire($('net'), mobile)
+        }
+        const palette = [...colors, '#429cff'];
+        function shade(hex, m) {
+            return 'rgb(' + hex.slice(1).match(/../g).map(h => Math.round(parseInt(h, 16) * m)).join(',') + ')'
+        }
+        function gradients() {
+            return '<defs>' + palette.map( (c, i) => `<radialGradient id="ball${i}" cx=".5" cy=".5" r=".51" fx=".29" fy=".2">
+<stop stop-color="#ffffff"/><stop offset=".12" stop-color="${c}" stop-opacity="1"/><stop offset=".39" stop-color="${shade(c, .91)}"/><stop offset=".77" stop-color="${shade(c, .26)}"/><stop offset=".91" stop-color="${shade(c, .46)}"/><stop offset="1" stop-color="${c}"/></radialGradient>
+<radialGradient id="halo${i}"><stop stop-color="${c}" stop-opacity=".6"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('') + '</defs>'
+        }
+        function layoutKey() {
+            return innerWidth < 700 ? 'compactMap' : 'wideMap'
+        }
+        function restoreLayout() {
+            state[layoutKey()] = {};
+            save();
+            draw()
+        }
+        function sphere(x, y, r, i, k, label, mobile) {
+            const id = i + '_' + k
+              , c = palette[i]
+              , root = i === 5
+              , hub = k < 0;
+            r = root ? 40 : hub ? (mobile ? 31 : 26) : (mobile ? 20 : 15);
+            const caption = root ? 'Bab 1' : label
+              , mark = root ? '01' : state.done.includes(i) ? '✓' : letters[i];
+            return `<g role="button" tabindex="0" aria-label="${caption}" class="point" data-id="${id}" data-x="${x}" data-y="${y}" data-i="${i}" data-k="${k}" data-r="${r}" transform="translate(${x} ${y})">
+<circle r="${r * 1.85}" fill="url(#halo${i})" pointer-events="none"/>
+<circle r="${r + (mobile ? 15 : 6)}" fill="transparent"/>
+<g class="surface"><circle class="dot" r="${r}" fill="url(#ball${i})" stroke="${c}" stroke-width=".9"/>
+<ellipse cx="${-r * .32}" cy="${-r * .55}" rx="${r * .26}" ry="${r * .105}" transform="rotate(-30 ${-r * .32} ${-r * .55})" fill="#fff" opacity=".85"/>
+<path d="M${-.5 * r} ${.73 * r} Q${.29 * r} ${1.14 * r} ${.83 * r} ${.26 * r}" stroke="${c}" stroke-width="1.5" opacity=".8" fill="none"/>
+${hub ? '<text y="7" fill="white" style="text-shadow:0 1px 4px #000" font-size="' + (root ? 24 : 19) + '" font-weight="bold">' + mark + '</text>' : ''}</g>
+${root ? '<ellipse rx="56" ry="13" transform="rotate(-25)" stroke="#85cbff" stroke-opacity=".55" fill="none"/><g transform="rotate(-25)"><g class="orbiter"><circle r="4" fill="white"/></g></g>' : ''}
+<text class=label y="${r + (mobile ? 26 : 19)}" font-size="${mobile ? 23 : hub ? 17 : 14}">${caption}</text></g>`
+        }
+        let raf = 0;
+        function wire(net, mobile) {
+            cancelAnimationFrame(raf);
+            let drag = null
+              , clock = 0
+              , prev = 0;
+            const key = layoutKey()
+              , saved = state[key] ??= {}
+              , scene = $('scene');
+            const points = Array.from(net.querySelectorAll('.point'), el => {
+                let {id, i, k, x, y, r} = el.dataset
+                  , [a,b] = saved[id] || [+x, +y];
+                return {
+                    el,
+                    id,
+                    i: +i,
+                    k: +k,
+                    x: a,
+                    y: b,
+                    r: +r,
+                    px: a,
+                    py: b
+                }
+            }
+            );
+            let byId = Object.fromEntries(points.map(p => [p.id, p]));
+            const edges = points.filter(p => p.i !== 5).map(p => {
+                let path = document.createElementNS(net.namespaceURI, 'path');
+                path.setAttribute('stroke', colors[p.i]);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke-opacity', p.k < 0 ? '.73' : '.42');
+                path.setAttribute('stroke-width', p.k < 0 ? '1.8' : '1.2');
+                path.classList.add('pulse');
+                path.style.animationDuration = p.k < 0 ? '6s' : '12s';
+                scene.prepend(path);
+                return {
+                    path,
+                    p,
+                    q: byId[p.k < 0 ? '5_-1' : p.i + '_-1']
+                }
+            }
+            );
+            // Follow the graph outward from the held sphere. Each connection passes on part of the pull.
+            for (const p of points) {
+                p.links = [];
+                p.tx = p.x;
+                p.ty = p.y;
+                p.vx = p.vy = 0
+            }
+            for (const {p, q} of edges) {
+                p.links.push(q);
+                q.links.push(p)
+            }
+            let settling = false;
+            function beginPull(root) {
+                const queue = [root]
+                  , visited = new Set(queue);
+                for (const p of points) {
+                    p.ox = p.tx;
+                    p.oy = p.ty;
+                    p.parent = null
+                }
+                for (const p of queue)
+                    for (const q of p.links)
+                        if (!visited.has(q)) {
+                            visited.add(q);
+                            queue.push(q);
+                            q.parent = p;
+                            q.weight = q.k >= 0 ? .84 : q.i === 5 ? .43 : p.i === 5 ? .66 : .64;
+                        }
+                return queue
+            }
+            function bound(p) {
+                const pad = mobile ? 74 : 58;
+                p.tx = Math.max(pad, Math.min(920 - pad, p.tx));
+                p.ty = Math.max(p.r + 8, Math.min((mobile ? 900 : 660) - p.r - (mobile ? 35 : 27), p.ty))
+            }
+            function pull(d) {
+                const root = d.p;
+                root.tx = root.x;
+                root.ty = root.y;
+                root.vx = root.vy = 0;
+                for (const p of d.chain) {
+                    if (p === root)
+                        continue;
+                    const q = p.parent;
+                    p.tx = p.ox + (q.tx - q.ox) * p.weight;
+                    p.ty = p.oy + (q.ty - q.oy) * p.weight;
+                    bound(p)
+                }
+                // Separate nearby spheres without moving the sphere under the pointer.
+                for (let pass = 0; pass < 6; pass++) {
+                    for (let i = 0; i < points.length; i++)
+                        for (let j = 0; j < i; j++) {
+                            const a = points[i]
+                              , b = points[j]
+                              , x = a.tx - b.tx
+                              , y = a.ty - b.ty;
+                            const dist = Math.hypot(x, y)
+                              , gap = a.r + b.r + (mobile ? 29 : 22) - dist;
+                            if (gap <= 0)
+                                continue;
+                            const u = dist ? x / dist : 1
+                              , v = dist ? y / dist : 0;
+                            const f = a === root ? 0 : b === root ? 1 : .5;
+                            a.tx += gap * u * f;
+                            a.ty += gap * v * f;
+                            b.tx -= gap * u * (1 - f);
+                            b.ty -= gap * v * (1 - f);
+                            bound(a);
+                            bound(b)
+                        }
+                }
+                settling = true;
+                if (!moving)
+                    step(0)
+            }
+            function step(dt) {
+                if (!settling)
+                    return;
+                const steps = Math.max(1, Math.ceil(dt * 120))
+                  , h = dt / steps;
+                let active = false;
+                for (const p of points) {
+                    for (let n = 0; n < steps; n++) {
+                        p.vx += ((p.tx - p.x) * 215 - 22 * p.vx) * h;
+                        p.vy += ((p.ty - p.y) * 215 - 22 * p.vy) * h;
+                        p.x += p.vx * h;
+                        p.y += p.vy * h
+                    }
+                    if (!moving || Math.hypot(p.tx - p.x, p.ty - p.y, p.vx / 12, p.vy / 12) < .09) {
+                        p.x = p.tx;
+                        p.y = p.ty;
+                        p.vx = p.vy = 0
+                    } else
+                        active = true
+                }
+                settling = active
+            }
+
+            function paint() {
+                points.forEach( (p, j) => {
+                    let amp = drag || p.el.matches(':hover,:focus') || !moving ? 0 : p.i === 5 ? 2 : p.k < 0 ? 4 : 6;
+                    p.px = p.x + amp * Math.sin(clock * .00085 + j * 2.3);
+                    p.py = p.y + amp * Math.cos(clock * .0011 + j * 1.7);
+                    p.el.setAttribute('transform', 'translate(' + p.px + ' ' + p.py + ')')
+                }
+                );
+                for (let {path, p, q} of edges) {
+                    let x = p.px
+                      , y = p.py
+                      , a = q.px
+                      , b = q.py;
+                    path.setAttribute('d', `M${x} ${y} Q${(x + a) / 2 + (b - y) * .12} ${(y + b) / 2 + (x - a) * .12} ${a} ${b}`)
+                }
+            }
+            function tick(t) {
+                if (!net.isConnected)
+                    return;
+                if (t - prev >= (settling ? 14 : 32)) {
+                    if (moving || settling) {
+                        let dt = Math.min(t - prev, 65);
+                        clock += dt;
+                        step(dt / 1000);
+                        paint()
+                    }
+                    prev = t
+                }
+                raf = requestAnimationFrame(tick)
+            }
+            net.refresh = paint;
+            paint();
+            raf = requestAnimationFrame(tick);
+            function coords(e) {
+                return new DOMPoint(e.clientX,e.clientY).matrixTransform(scene.getScreenCTM().inverse())
+            }
+            net.onpointerdown = e => {
+                if (drag || e.button !== 0)
+                    return;
+                let p = byId[e.target.closest('.point')?.dataset.id]
+                  , v = net.getBoundingClientRect();
+                drag = {
+                    id: e.pointerId,
+                    c: coords(e),
+                    x: e.clientX,
+                    y: e.clientY,
+                    dx,
+                    dy,
+                    f: Math.max(920 / v.width, (mobile ? 900 : 660) / v.height),
+                    p,
+                    a: p?.x,
+                    b: p?.y
+                };
+                if (p)
+                    drag.chain = beginPull(p);
+                net.setPointerCapture(e.pointerId)
+            }
+            ;
+            net.onpointermove = e => {
+                let d = drag;
+                if (!d || e.pointerId !== d.id)
+                    return;
+                if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5)
+                    return;
+                d.moved = true;
+                let p = d.p;
+                if (!p) {
+                    dx = d.dx + (e.clientX - d.x) * d.f;
+                    dy = d.dy + (e.clientY - d.y) * d.f;
+                    view();
+                    return
+                }
+                p.el.classList.add('held');
+                scene.append(p.el);
+                let pos = coords(e)
+                  , pad = mobile ? 90 : 68;
+                p.x = Math.min(920 - pad, Math.max(pad, d.a + pos.x - d.c.x));
+                p.y = Math.min((mobile ? 900 : 660) - p.r - (mobile ? 35 : 27), Math.max(p.r + 8, d.b + pos.y - d.c.y));
+                pull(d);
+                paint()
+            }
+            ;
+            net.onpointerup = net.onpointercancel = net.onlostpointercapture = e => {
+                let d = drag;
+                if (!d || d.id !== e.pointerId)
+                    return;
+                drag = null;
+                let p = d.p;
+                if (!p)
+                    return;
+                p.el.classList.remove('held');
+                if (e.type !== 'pointerup') {
+                    for (const q of points) {
+                        q.tx = q.ox;
+                        q.ty = q.oy
+                    }
+                    settling = true;
+                    paint();
+                    return
+                }
+                if (!d.moved) {
+                    p.i === 5 ? $('guide').showModal() : jump(p.i, p.k);
+                    return
+                }
+                for (const q of points)
+                    saved[q.id] = [q.tx, q.ty];
+                save();
+                paint()
+            }
+            ;
+            net.onkeydown = e => {
+                let el = e.target.closest('.point');
+                if (el && ['Enter', ' '].includes(e.key)) {
+                    e.preventDefault();
+                    +el.dataset.i === 5 ? $('guide').showModal() : jump(+el.dataset.i, +el.dataset.k)
+                }
+            }
+            ;
+            resetView()
+        }
+        let narrow = matchMedia("(max-width:699px)");
+        narrow.onchange = () => {
+            if ($("plot"))
+                draw()
+        }
+        ;
+        function menu(isPractice) {
+            $('guide').innerHTML = `<button onclick="guide.close()" aria-label="Tutup">×</button><h2>${isPractice ? 'Latihan terbimbing' : 'Peta belajar & kisi-kisi'}</h2>${isPractice ? 'Pilih subbab untuk menjawab dua soal dengan petunjuk.' : 'Baca materi, coba simulasi, lalu tandai selesai untuk menyimpan progres.'}${lessons.map( (l, i) => `<button class=tile onclick="guide.close();${isPractice ? 'start' : 'read'}(${i})"><b>${l[3]}</b><span>${letters[i]}. ${l[0]}<small>${l[1]}</small></span>›</button>`).join('')}<small>Sumber • Koding dan Kecerdasan Artifisial untuk SMP/MTs Kelas 7, Kemendikdasmen (2025), Bab 1, hlm. 1–46.</small>`
+        }
+        function practice() {
+            menu(true);
+            $('guide').showModal()
+        }
+        $('guide').onclose = () => menu(false)
+        function content(i) {
+            let l = lessons[i];
+            return `<small>BAB 1 / ${letters[i]}　 •　 HLM. ${l[2]}</small><h2>${l[0]}</h2><p><b>Tujuan belajar</b> • ${l[1]}</p>${l[5]}<div class=tip><b>Ingat</b> • ${l[6]}</div>${more(i)}`
+        }
+        window.onbeforeprint = () => {
+            $('paper').innerHTML = lessons.map( (l, i) => '<article><b>Koding dan Kecerdasan Artifisial • VII • Berpikir Komputasional</b><hr>' + content(i) + '<hr><small class=by></small></article>').join('');
+            document.querySelectorAll("#paper details").forEach(d => d.open = true);
+            document.querySelectorAll('.by').forEach(x => x.textContent = $('credit').textContent)
+        }
+        ;
+        let current, seq;
+        function read(i) {
+            current = i;
+            seq = [];
+            show(`<article>${content(i)}<div class=lab><h3>Coba sendiri</h3><div id=lab></div></div><button class=go onclick="start(${i})">Latihan terbimbing • 2 soal</button></article><nav><button onclick="${i ? 'read(' + (i - 1) + ')' : 'home()'}">← Kembali</button><button onclick="finish()">Tandai selesai & ${i < 4 ? 'lanjut' : 'ke menu'} →</button></nav>`);
+            lab()
+        }
+        function finish() {
+            if (!state.done.includes(current))
+                state.done.push(current);
+            save();
+            current < 4 ? read(current + 1) : home()
+        }
+        function lab(v) {
+            if (v !== undefined)
+                seq.push(v);
+            let s = ''
+              , buttons = a => a.map( (x, j) => '<button onclick="lab(' + j + ')">' + x + '</button>').join('')
+              , n = seq.length;
+            if (current === 0) {
+                let names = ['Ani', 'Beni', 'Cici'];
+                for (let k = 0; k < n % 3; k++)
+                    names.unshift(names.pop());
+                s = 'Hari ke-' + (n + 1) + ' • Siapa yang menyapu besok?<p>' + names.map( (a, i) => ['🧹 Menyapu', '🧽 Mengelap', '📚 Merapikan'][i] + ' — ' + a).join('<br>') + '</p>' + buttons(['Putar satu hari'])
+            }
+            if (current === 1) {
+                let a = [3, 4, 2];
+                seq.forEach(j => a[j]++);
+                let m = Math.max(...a)
+                  , names = ['Musik', 'Baca', 'Tari'];
+                s = 'Hobi siswa • Tambah satu suara melalui tombol di bawah. Setiap unit mewakili satu siswa.<p>' + a.map( (x, j) => names[j] + ' · ' + x + '<div class=bar style="width:' + 100 * x / m + '%"></div>').join('') + '</p>Total ' + (9 + n) + ' siswa. Terbanyak — ' + names.filter( (_, j) => a[j] === m).join(' dan ') + '<br>' + buttons(names)
+            }
+            if (current === 2) {
+                let path = [0, ...seq]
+                  , ok = path.every( (x, j) => !j || [1, 3].includes(Math.abs(x - path[j - 1])));
+                s = 'Mulai di A. Ikuti sisi persegi, kunjungi B, C, D sekali, lalu kembali ke A dalam 4 langkah.<svg viewBox="0 0 180 120" style="display:block;width:180px;margin:auto"><path d="M30 20H150V100H30Z" fill="none" stroke="#594acc" stroke-width="4"/>' + ['A', 'B', 'C', 'D'].map( (x, j) => '<g transform="translate(' + [30, 150, 150, 30][j] + ' ' + (j < 2 ? 20 : 100) + ')"><circle r="18" fill="' + (path.includes(j) ? '#99ebca' : 'white') + '"/><text y="6" text-anchor="middle">' + x + '</text></g>').join('') + '</svg>' + path.map(x => 'ABCD'[x]).join(' → ') + '<br>' + (!ok ? 'Jalan diagonal atau diam di tempat tidak diperbolehkan.' : n < 4 ? buttons([...'ABCD']) : v === 0 && new Set(path).size === 4 ? 'Tepat! Semua lokasi dikunjungi dan kamu kembali ke A.' : 'Periksa lokasi yang terlewat atau titik akhir.')
+            }
+            if (current === 3) {
+                let pos = 0
+                  , err = false;
+                for (let x of seq) {
+                    pos += x ? -1 : 1;
+                    if (pos < 0 || pos > 4) {
+                        err = true;
+                        break
+                    }
+                }
+                s = 'Mulai dari kotak 1. Capai bintang di kotak 4 dengan tepat 5 gerakan.<div class=track>' + [0, 1, 2, 3, 4].map(j => '<span>' + (j === pos ? '🤖' : j === 3 ? '⭐' : j + 1) + '</span>').join('') + '</div>' + seq.map(x => x ? '←' : '→').join(' ') + '<br>' + (err ? 'Robot keluar jalur. Perbaiki langkah terakhir.' : n < 5 ? buttons(['Kanan →', '← Kiri']) : pos === 3 ? 'Berhasil! Perpindahan bersih 3 kotak.' : 'Coba empat gerak kanan dan satu kiri.')
+            }
+            if (current === 4) {
+                let a = ['⚑ Atur skor ke 0', 'Jika daun di organik', 'Tambah skor 1', 'Sembunyikan daun'];
+                s = 'Susun skrip untuk satu daun yang masuk wadah benar. Pilih blok awal, kondisi, perubahan skor, lalu tindakan akhir.' + seq.map(x => '<div class=block>' + a[x] + '</div>').join('') + '<br>' + (n < 4 ? buttons(a) : seq.join('') === '0123' ? '▶ Skor 0 → 1 • Daun disembunyikan. Program berhasil!' : 'Periksa urutan dan blok yang berulang. Kondisi harus diperiksa sebelum memberi poin.')
+            }
+            $('lab').innerHTML = s + '<hr>' + (n ? '<button onclick="seq.pop();lab()">Urungkan</button>' : '') + '<button onclick="seq=[];lab()">Atur ulang</button>'
+        }
+        // Tiap kelompok berisi dua latihan dan tiga soal ujian. Jawaban pertama adalah kunci sebelum diacak.
+        const bank = [[['Panitia membagi pentas menjadi urusan panggung, tiket, dan konsumsi. Pilar apa yang digunakan?', 'Dekomposisi|Abstraksi|Algoritma', 'Satu pekerjaan besar dipecah menjadi tugas kecil.', 'Amati perubahan dari satu tugas menjadi beberapa tugas.'], ['Saat menyusun jadwal peminjaman lapangan, data mana yang bisa diabaikan?', 'Warna seragam|Jam latihan|Nama tim', 'Warna seragam tidak memengaruhi benturan jadwal. Ini contoh abstraksi.', 'Cari data yang tidak mengubah waktu penggunaan.'], ['Setiap Jumat kantin lebih ramai. Menyadari kejadian berulang ini termasuk …', 'Pengenalan pola|Algoritma|Dekomposisi', 'Kejadian serupa dari minggu ke minggu membentuk pola.'], ['Menghapus informasi tentang jam keberangkatan saat memilih bus agar tiba sebelum pukul 07.00 adalah abstraksi yang tepat.', 'Salah|Benar', 'Jam keberangkatan diperlukan untuk memperkirakan waktu tiba.'], ['Urutan penjaga kelas mula-mula R, S, T, U. Setiap hari nama pertama dipindah ke belakang. Siapa di depan setelah 6 kali perpindahan?', 'T|R|S|U', 'Satu putaran terdiri atas 4 perpindahan. Dua perpindahan lagi membawa T ke depan.']], [['Dari 18 siswa, 7 memilih komik dan sisanya novel. Berapa pemilih novel?', '11', '18 − 7 = 11 karena tiap siswa memilih satu jenis.', 'Kurangi jumlah seluruh siswa dengan pemilih komik.'], ['Drama mendapat 8 suara dan musik 12. Berapa selisih suaranya?', '4', 'Selisihnya 12 − 8 = 4 suara.', 'Kurangi nilai terbesar dengan nilai terkecil.'], ['Data warna favorit dapat dibandingkan menggunakan diagram batang.', 'Benar|Salah', 'Tiap batang mewakili jumlah pemilih satu warna.'], ['Dari 32 siswa, 26 hadir, 2 izin, dan 3 sakit. Sisanya alpa. Berapa yang alpa?', '1', '32 − (26 + 2 + 3) = 1 siswa.'], ['Setiap siswa memilih satu klub. Sains mendapat 9 suara, seni dua kali suara sains, dan olahraga 3 lebih sedikit dari seni. Berapa siswa yang memilih?', '42', 'Seni 18, olahraga 15. Totalnya 9 + 18 + 15 = 42.']], [['Satu pintu keluar berada di depan X. Di belakang X ada Y lalu Z. Siapa keluar pertama tanpa saling mendahului?', 'X|Y|Z', 'X berada paling dekat dengan pintu.', 'Mulailah dari pintu keluar.'], ['Jalan dua arah hanya P–Q, Q–R, R–S, S–P. Rute mana yang mengunjungi tiap tujuan sekali lalu kembali?', 'P–S–R–Q–P|P–R–S–Q–P|P–Q–P–S–P', 'Setiap pasangan berurutan pada P–S–R–Q–P dihubungkan jalan yang tersedia.', 'Periksa setiap pasangan huruf, termasuk jalan pulang.'], ['Apa langkah pertama menurut Polya?', 'Memahami masalah|Menjalankan rencana|Memeriksa hasil', 'Tentukan informasi yang tersedia dan tujuan sebelum merencanakan.'], ['Lina harus tampil sesudah Nia dan sebelum Rio. Urutan mana yang sah?', 'Nia, Lina, Rio|Rio, Nia, Lina|Lina, Rio, Nia', 'Nia mendahului Lina dan Rio tampil sesudah Lina.'], ['Ada tiga rute ke taman. A–B–T berjarak 4 + 5 km, A–C–T 3 + 7 km, dan A–D–T 2 + 4 km. Jalan D–T ditutup. Berapa km rute terpendek yang dapat dilalui?', '9', 'Rute lewat D tidak tersedia. Bandingkan 9 km lewat B dengan 10 km lewat C.']], [['Pilih instruksi yang paling mudah diuji.', 'Geser dua kotak ke kiri|Geser agak jauh|Geser secukupnya', 'Jumlah dan arah gerak jelas sehingga posisi akhir bisa diprediksi.', 'Cari ukuran dan arah yang pasti.'], ['Dari kotak 2, robot maju 4 kotak dan berhenti di 6. Targetnya 5. Berapa kotak seharusnya robot maju?', '3', '5 − 2 = 3. Uji ulang dengan 2 + 3 = 5.', 'Hitung selisih target dengan titik awal.'], ['Setelah memperbaiki satu instruksi, program perlu diuji kembali.', 'Benar|Salah', 'Pengujian ulang memeriksa hasil perbaikan dan memastikan contoh lain tetap benar.'], ['Aturan “jika bukan plastik, masukkan ke organik” keliru saat ada wadah khusus kertas. Masukan mana yang membuktikan kesalahan itu?', 'Kertas bersih|Kulit pisang|Daun kering', 'Kertas bersih akan masuk organik padahal tersedia kategori khusus.'], ['Robot mulai di 4, maju 3, mundur 2, lalu maju 1. Target 8. Jika hanya langkah terakhir boleh diubah, berapa kotak robot harus maju pada langkah itu?', '3', 'Sebelum langkah terakhir robot di 4 + 3 − 2 = 5. Agar mencapai 8, maju 3.']], [['Dalam gim, kelinci yang bergerak ketika diklik disebut apa?', 'Sprite|Backdrop|Stage', 'Sprite adalah objek yang dapat diberi skrip.', 'Bedakan objek yang bergerak dari latar.'], ['Skor awal 0. Jawaban benar menambah 2, salah tidak mengubah skor. Hasilnya benar, salah, benar. Berapa skor akhir?', '4', 'Dua jawaban benar memberi 2 + 2 = 4.', 'Hitung berapa kali syarat penambahan skor terpenuhi.'], ['Bagian Scratch yang menampilkan jalannya proyek adalah …', 'Stage|Palet blok|Area kode', 'Stage adalah panggung untuk melihat hasil skrip.'], ['Skor selalu kembali ke 0 setiap kali objek diklik. Di mana sebaiknya blok pengaturan skor awal diletakkan agar skor terkumpul?', 'Saat bendera hijau diklik|Sesudah setiap poin|Saat setiap objek diklik', 'Atur skor sekali ketika permainan dimulai.'], ['Skor awal 1. Setiap benda benar memberi 3 poin lalu menghilang. Benda salah tetap tampil tanpa poin. Daun benar, botol salah, botol dicoba lagi dan benar. Berapa skor akhir?', '7', 'Ada dua penempatan benar dan satu salah. Skor akhir 1 + 3 + 0 + 3 = 7.']]];
+        function shuffle(a) {
+            let b = a.slice();
+            for (let i = b.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                [b[i],b[j]] = [b[j], b[i]]
+            }
+            return b
+        }
+        let mode, items, answers, previous = {};
+        function start(i) {
+            if (i < 5)
+                current = i;
+            mode = i;
+            let list = bank.flatMap( (group, g) => group.map( ([q,key,why,hint], k) => ({
+                q,
+                opts: key.split('|'),
+                why,
+                hint,
+                g,
+                k
+            }))).filter(x => i === 5 ? x.k >= 2 : x.g === i && x.k < 2);
+            items = shuffle(list);
+            if (previous[i] === items.map(x => x.q).join())
+                items.push(items.shift());
+            previous[i] = items.map(x => x.q).join();
+            answers = [];
+            question()
+        }
+        function question() {
+            let p = answers.length
+              , x = items[p]
+              , guide = mode !== 5;
+            show(`<section><small>${guide ? 'LATIHAN TERBIMBING' : 'UJI PEMAHAMAN'} • ${p + 1} / ${items.length}</small><progress max=${items.length} value=${p}></progress><p>${letters[x.g]} • ${lessons[x.g][0]} / ${guide ? 'Latihan' : ['Mudah', 'Sedang', 'Sulit'][x.k - 2]}</p><h2>${x.q}</h2>${guide ? '<div class=tip>Petunjuk • ' + x.hint + '</div>' : ''}
+<div id=choices>${x.opts.length === 1 ? '<form id=num>Masukkan bilangan bulat tanpa satuan.<p><input required aria-label="Jawaban angka" inputmode=numeric pattern="[0-9]+" placeholder="Jawabanmu"></p><button class=go>Kirim jawaban</button></form>' : 'Pilih satu jawaban. Pilihan langsung disimpan.' + shuffle(x.opts).map(o => '<button class=option>' + o + '</button>').join('')}</div><div id=reply aria-live=polite></div><div id=next></div></section>`);
+            document.querySelectorAll('.option').forEach(b => b.onclick = () => answer(b.textContent));
+            if ($('num'))
+                $('num').onsubmit = e => {
+                    e.preventDefault();
+                    answer(String(Number(e.target.elements[0].value)))
+                }
+        }
+        function review(x, i) {
+            let ok = answers[i] === x.opts[0];
+            return '<b>' + (ok ? '✓ Benar' : '✗ Belum tepat') + '</b> • Jawabanmu — ' + answers[i] + '<br>Kunci — ' + x.opts[0] + '<br>' + x.why
+        }
+        function answer(a) {
+            if ($('next').innerHTML)
+                return;
+            let i = answers.length
+              , x = items[i];
+            answers.push(a);
+            $('choices').innerHTML = '';
+            if (mode !== 5) {
+                $('reply').innerHTML = review(x, i);
+                if (a !== x.opts[0])
+                    $('reply').className = 'bad'
+            } else
+                $('reply').textContent = 'Jawaban tersimpan — ' + a;
+            $('next').innerHTML = '<button class=go onclick="advance()">' + (answers.length === items.length ? 'Lihat hasil' : 'Soal berikutnya →') + '</button>'
+        }
+        function advance() {
+            if (answers.length < items.length)
+                return question();
+            let count = items.filter( (x, i) => x.opts[0] === answers[i]).length
+              , score = Math.round(100 * count / items.length)
+              , weak = [...new Set(items.filter( (x, i) => x.opts[0] !== answers[i]).map(x => letters[x.g]))];
+            state[mode === 5 ? "exam" : "practice"] = score + "/100";
+            save();
+            show(`<section><small>HASIL ${mode === 5 ? 'UJIAN' : 'LATIHAN'}</small><h1>${score} / 100</h1><b>${count} benar • ${items.length - count} salah</b><p>${score === 100 ? 'Semua tepat! Coba jelaskan salah satu solusi kepada teman.' : (score >= 75 ? 'Hampir sempurna. ' : 'Pelajari kembali contoh langkah demi langkah. ') + 'Ulangi subbab ' + weak.join(', ') + ' dan perhatikan pembahasan berikut.'}</p><div class=row><button class=go onclick="start(mode)">Ulangi sesi</button><button onclick="home()">Menu utama</button>${mode === 5 ? '' : '<button onclick="read(mode)">Kembali ke materi</button><button onclick="finish()">Tandai selesai & lanjut</button>'}</div></section><h2>Kunci & pembahasan</h2>${items.map( (x, i) => '<section><b>' + (i + 1) + '. ' + x.q + '</b><div class="tip ' + (x.opts[0] === answers[i] ? '' : 'bad') + '">' + review(x, i) + '</div><button onclick="read(' + x.g + ')">Baca subbab ' + letters[x.g] + '</button></section>').join('')}`)
+        }
+        home()
+    </script>
+</html>
