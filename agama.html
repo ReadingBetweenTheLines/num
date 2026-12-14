@@ -978,6 +978,94 @@
                 }
             }
         }
+
+        @page {
+            size: A4;
+            margin: 0
+        }
+
+        @media print {
+            html,body {
+                margin: 0;
+                padding: 0
+            }
+
+            #credit {
+                display: none
+            }
+
+            #paper .sheet {
+                box-sizing: border-box;
+                min-height: 296mm;
+                padding: 16mm 17mm 13mm;
+                display: flex;
+                flex-direction: column;
+                break-after: page;
+                break-inside: avoid;
+                font: 11.5pt/1.55 Arial,sans-serif;
+                color: #282321
+            }
+
+            #paper .sheet:last-child {
+                break-after: auto
+            }
+
+            #paper .sheet:first-child {
+                font-size: 10.5pt;
+                line-height: 1.38
+            }
+
+            #paper .sheet:first-child li {
+                margin: 5px 0
+            }
+
+            #paper h1 {
+                font: bold 23pt Georgia;
+                margin: 6mm 0 4mm
+            }
+
+            #paper h2 {
+                font: bold 19pt Georgia;
+                margin: 4mm 0
+            }
+
+            #paper article {
+                width: 100%;
+                margin: 0
+            }
+
+            #paper .note {
+                border-left: 2pt solid #795542;
+                padding: 2mm 4mm
+            }
+
+            #paper .byline {
+                margin-top: auto;
+                padding-top: 4mm;
+                border-top: 1px solid #81614e;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 5mm;
+                font: 9pt/1.45 Arial;
+                color: #48362b;
+                overflow-wrap: anywhere
+            }
+
+            #paper .byline strong {
+                display: block;
+                font-size: 10pt
+            }
+
+            #paper .byline span {
+                white-space: nowrap
+            }
+
+            #paper .ref {
+                font-size: 9pt;
+                margin: 8mm 0
+            }
+        }
     </style>
     <div id=scene aria-hidden=true></div>
     <header>
@@ -1020,13 +1108,16 @@
     <script>
         const lessons = [['Kewajiban bersama', 'Jelaskan arti fardu kifayah dan kenali tindakan awal.', 'Ketika seorang muslim wafat, masyarakat berkewajiban mengurus jenazahnya. Fardu kifayah berarti kewajiban bersama gugur bila sebagian umat telah melaksanakannya dengan cukup. Jika semua yang mampu mengabaikannya, mereka menanggung dosa.', 'Pejamkan mata jenazah dan mohonkan ampun untuknya.|Tutupi seluruh tubuh dengan kain dan tempatkan di tempat aman.|Koordinasikan empat tugas berikut bersama keluarga dan petugas yang memahami tata caranya.', 'Saat tetangga wafat, tanyakan bantuan yang diperlukan. Kamu bisa menyiapkan tempat untuk keluarga dan menjaga ketenangan.', 'Empat tugas pokok secara berurutan ialah memandikan, mengafani, menyalatkan, lalu menguburkan.'], ['Memandikan', 'Urutkan cara membersihkan jenazah dengan menjaga kehormatannya.', 'Buku membahas jenazah muslim yang tubuhnya ditemukan, meskipun hanya sebagian. Umumnya petugas berjenis kelamin sama dengan jenazah. Buku juga membahas pengecualian bagi pasangan, mahram, serta anak kecil. Utamakan petugas yang amanah dan memahami tata cara.', 'Siapkan tempat tertutup dan alas yang tinggi. Tutup aurat dengan kain basahan.|Gunakan sarung tangan. Sangga tubuh dengan hati-hati dan bersihkan kotoran.|Ganti sarung tangan untuk membersihkan mulut dan gigi. Pastikan najis sudah dibersihkan.|Wudukan jenazah, kemudian basuh seluruh tubuh. Buku menyebut anjuran tiga sampai lima basuhan.', 'Dalam simulasi kelas, gunakan peraga dan tirai. Batasi orang yang masuk agar privasi terjaga.', 'Ingat urutannya dari menjaga aurat, membersihkan najis, mewudukan, hingga membasuh tubuh.'], ['Mengafani', 'Bedakan batas minimal kain kafan dan jumlah lapis yang dianjurkan.', 'Kafan ialah kain pembungkus jenazah setelah dimandikan. Minimal satu lapis menutup seluruh tubuh. Buku menganjurkan tiga lapis bagi laki-laki dan lima bagi perempuan. Biaya diutamakan dari harta yang ditinggalkan. Bila tidak tersedia, keluarga atau masyarakat dapat membantu melalui sumber yang sah.', 'Hamparkan kain satu per satu dan taburkan kapur barus pada tiap lapisan sesuai uraian buku.|Letakkan jenazah di atas hamparan kain.|Lipat tangan di dada, tangan kanan di atas tangan kiri.|Bungkus dengan rapi hingga seluruh tubuh tertutup.', 'Saat praktik dengan peraga, cek apakah kain cukup panjang untuk menutup seluruh tubuh sebelum membungkusnya.', 'Bedakan syarat minimal dengan anjuran jumlah lapis.'], ['Menyalatkan', 'Pasangkan empat takbir dengan bacaan yang mengikutinya.', 'Jenazah sudah dimandikan dan dikafani. Pastikan badan, tempat dan kafan suci. Letakkan jenazah di depan jemaah ke arah kiblat. Imam berdiri sejajar kepala jenazah laki-laki atau bagian perut jenazah perempuan. Makmum berada di belakang imam.', 'Berdiri dan niat salat jenazah. Setelah takbir pertama, baca Al-Fatihah.|Setelah takbir kedua, baca selawat kepada Nabi Muhammad saw.|Setelah takbir ketiga, doakan jenazah agar diampuni dan dirahmati.|Setelah takbir keempat, mohon agar kita tidak kehilangan pahala, terhindar dari fitnah sepeninggalnya, dan mendapat ampunan bersama jenazah.|Akhiri dengan salam ke kanan dan kiri.', 'Contoh doa untuk satu jenazah laki-laki ialah Allāhummagfir lahu warḥamhu, yang berarti “Ya Allah, ampunilah dia dan rahmatilah dia.” Untuk perempuan, gunakan lahā dan warḥamhā.', 'Salat ini dilakukan tanpa rukuk dan sujud. Ingat Al-Fatihah, selawat, doa jenazah, doa penutup, lalu salam.'], ['Menguburkan', 'Jelaskan anjuran penyegeraan pemakaman dan tanggung jawab keluarga.', 'Nabi menganjurkan agar pemakaman disegerakan. Siang hari diutamakan. Pemakaman malam diperbolehkan bila diperlukan. Dalam keadaan khusus seperti banyaknya korban pada Perang Uhud, lebih dari satu jenazah dapat dimakamkan dalam satu liang.', 'Keluarga mengupayakan pelunasan atau jaminan atas utang yang ditinggalkan.|Siapkan liang yang cukup luas, terutama pada bagian kepala dan kaki.|Setelah disalatkan, antarkan jenazah dengan tertib. Saat meletakkannya di liang, baca doa dengan menyebut nama Allah dan sunah Rasulullah saw.|Selesaikan pemakaman dengan hormat.', 'Jika semua keperluan sudah siap, keluarga dapat menghindari penundaan hanya demi acara tambahan.', 'Persiapan liang dan urusan keluarga dapat berjalan bersamaan dengan perawatan jenazah.'], ['Takziah dan ziarah kubur', 'Pilih tindakan yang tepat untuk menghibur keluarga dan menghormati makam.', 'Takziah berarti melayat untuk meringankan kesedihan keluarga. Ziarah kubur adalah mengunjungi makam untuk mengingat kematian dan mendoakan orang yang wafat. Ziarah juga mendorong sikap zuhud, yaitu tidak berlebihan mengejar kesenangan dunia.', 'Saat takziah, doakan almarhum dan keluarga. Hindari gurauan atau pertanyaan yang menambah kesedihan.|Bantu sesuai kebutuhan, misalnya mengantar makanan atau turut mengantar ke pemakaman.|Saat berziarah, luruskan niat karena Allah dan ucapkan salam ketika memasuki pemakaman.|Mohonkan ampunan bagi yang wafat. Hindari percakapan duniawi yang berlebihan, melangkahi makam atau duduk di nisan.', 'Jika teman kehilangan orang tua, sampaikan belasungkawa dengan singkat. Tawarkan bantuan mencatat pelajaran yang ia lewatkan.', 'Takziah berfokus pada dukungan bagi keluarga. Ziarah mengingatkan kita akan kematian. Keduanya berbeda dari empat kewajiban pokok.']]
         const btn = (t, f, c='') => `<button class="${c}" onclick="${f}">${t}</button>`
-        let info = ['[NAMA GURU]', '[NAMA SEKOLAH]']
+        const defaults = ["Bayo Hafidzi Ma'ruf Batubara", 'SMP PAB 5 Patumbak'];
+        let info = defaults.slice()
           , done = new Set()
         try {
             info = JSON.parse(localStorage.pai3author) || info
         } catch {}
         function stamp() {
+            info = defaults.map( (v, i) => !info[i] || ['[NAMA GURU]', '[NAMA SEKOLAH]'].includes(info[i]) ? v : info[i])
             credit.textContent = 'Dibuat oleh ' + info.join(' – ')
+            document.querySelectorAll('.author').forEach(el => el.textContent = credit.textContent)
         }
         function edit() {
             [guru.value,school.value] = info;
@@ -1102,7 +1193,7 @@
         function read(i) {
             render(1, body(lessons[i], i) + `<div class=row style="max-width:800px;margin:auto">${btn(i ? '← Sebelumnya' : 'Beranda', i ? 'read(' + (i - 1) + ')' : 'home()')}${btn(i === 5 ? 'Selesai · Latihan →' : 'Selesai · Berikutnya →', 'done.add(' + i + ');' + (i === 5 ? 'intro(0)' : 'read(' + (i + 1) + ')'), 'go')}</div>`)
         }
-        paper.innerHTML = '<small>PAI dan Budi Pekerti · XI · Bab 3</small><h1>Melaksanakan Pengurusan Jenazah</h1><h2>Kisi-kisi dan tujuan</h2><ol>' + map + '</ol>' + lessons.map(body).join('') + source
+        paper.innerHTML = lessons.map( (lesson, i) => `<div class="sheet"><div>${i === 0 ? '<small>PAI dan Budi Pekerti · XI · Bab 3</small><h1>Melaksanakan Pengurusan Jenazah</h1><h2>Kisi-kisi dan tujuan</h2><ol>' + map + '</ol>' : ''}${body(lesson, i)}${i === 5 ? '<p class="ref">' + source + '</p>' : ''}</div><div class="byline"><div><strong>Modul PAI Kelas XI · Bab 3 — Pengurusan Jenazah</strong><div class="author"></div></div><span>${i + 1} / 6</span></div></div>`).join('')
         const practice = [['Empat kewajiban', 'Memandikan|Mengafani|Menyalatkan|Menguburkan', 'Mulai dengan membersihkan tubuh.', 'Tubuh dibersihkan lalu dibungkus. Salat dilakukan sebelum pemakaman.'], ['Memandikan', 'Siapkan tempat tertutup dan kain basahan|Bersihkan kotoran dengan sarung tangan|Ganti sarung tangan dan bersihkan mulut serta sisa najis|Wudukan jenazah|Basuh seluruh tubuh', 'Jaga privasi sebelum membersihkan.', 'Aurat dijaga sejak awal. Setelah najis dibersihkan, wudu mendahului basuhan seluruh tubuh.'], ['Mengafani', 'Hamparkan lapisan kafan|Letakkan jenazah di atas kain|Atur kedua tangan di dada|Bungkus hingga seluruh tubuh tertutup', 'Siapkan kain sebelum menempatkan peraga.', 'Kain menjadi alas. Posisi tangan diatur sebelum kain ditutup.'], ['Bacaan salat setelah tiap takbir hingga selesai', 'Al-Fatihah|Selawat Nabi|Doa ampunan bagi jenazah|Doa agar tidak kehilangan pahala dan terhindar dari fitnah|Salam', 'Mulai dengan surah pembuka.', 'Takbir pertama diikuti Al-Fatihah, kedua selawat, ketiga doa untuk jenazah, dan keempat doa penutup. Salam mengakhiri salat.']]
         const exam = [['Mudah', 'Warga telah menuntaskan empat kewajiban dengan benar. Bagaimana kewajiban warga lainnya?', 'Gugur sebagai kewajiban bersama|Harus mengulangi seluruhnya|Tetap wajib memandikan|Wajib mengulang salat', 'Inilah makna fardu kifayah.'], ['Mudah', 'Sesudah dimandikan, jenazah langsung dimakamkan tanpa tahapan lain dalam keadaan biasa.', 'Salah|Benar', 'Mengafani dan menyalatkan masih perlu dilakukan.'], ['Mudah', 'Berapa takbir dalam salat jenazah?', '4', 'Ada empat takbir, masing-masing diikuti bacaan tertentu.'], ['Mudah', 'Kegiatan yang terutama bertujuan menghibur keluarga disebut apa?', 'Takziah|Ziarah|Mengafani|Pemakaman', 'Melayat atau takziah meringankan beban keluarga.'], ['Sedang', 'Sebelum simulasi memandikan, banyak orang ingin menyaksikan. Apa prioritas kelompok?', 'Tutup area dan batasi akses|Atur penonton di depan|Buka tirai untuk dokumentasi|Mulai tanpa kain basahan', 'Privasi dan aurat harus dijaga sejak awal.'], ['Sedang', 'Pasangkan takbir kedua dengan bacaannya.', 'Selawat Nabi|Al-Fatihah|Salam|Doa untuk jenazah', 'Selawat dibaca setelah takbir kedua, sebelum doa bagi jenazah.'], ['Sedang', 'Untuk jenazah perempuan, imam berdiri sejajar bagian kepala.', 'Salah|Benar', 'Buku menyebut bagian perut untuk perempuan dan kepala untuk laki-laki.'], ['Sedang', 'Apa yang dilakukan tepat sesudah mewudukan jenazah dalam urutan buku?', 'Membasuh seluruh tubuh|Menyiapkan tirai|Memulai takbir|Menutup kafan', 'Basuhan tubuh dilakukan setelah wudu dan sebelum pengafanan.'], ['Sulit', 'Kain yang tersedia hanya satu lapis, tetapi menutup seluruh tubuh laki-laki. Bagaimana menilainya?', 'Cukup secara minimal, tiga dianjurkan|Belum cukup, tiga diwajibkan|Cukup karena tiga dilarang|Belum cukup, lima diwajibkan', 'Satu lapis yang menutup seluruh tubuh memenuhi batas minimal. Tiga lapis untuk laki-laki adalah anjuran.'], ['Sulit', 'Tim membaca Al-Fatihah, doa jenazah, selawat, lalu doa penutup pada empat takbir. Perbaikan mana yang tepat?', 'Tukar bacaan kedua dan ketiga|Tukar bacaan pertama dan kedua|Tukar bacaan ketiga dan keempat|Pertahankan semua bacaan', 'Selawat mendahului doa jenazah. Setelah doa penutup, akhiri dengan salam.'], ['Sulit', 'Pemakaman sudah siap, tetapi ada utang yang belum lunas. Pilihan mana sesuai anjuran buku?', 'Upayakan jaminan keluarga dan segerakan pemakaman|Abaikan utang agar pemakaman cepat|Tunda hingga seluruh kerabat tiba|Alihkan utang kepada pelayat tanpa izin', 'Keluarga dapat menjamin atau melunasi utang sambil mengupayakan penyegeraan pemakaman.'], ['Sulit', 'Setelah melayat, kamu ikut ke makam. Pasangan tindakan mana yang tepat untuk kedua tempat itu?', 'Antarkan makanan lalu ucapkan salam di makam|Hibur dengan lelucon lalu duduk di nisan|Tanyakan detail duka lalu langkahi makam|Bantu keluarga lalu bergurau di makam', 'Bantuan nyata meringankan keluarga. Salam dan doa menjaga adab ziarah.']]
         let mode, qs, k, results, choices, picked, locked, prev = []
